@@ -1,4 +1,4 @@
-package com.example.training;
+package com.example.training.entity;
 
 import jakarta.persistence.*;
 

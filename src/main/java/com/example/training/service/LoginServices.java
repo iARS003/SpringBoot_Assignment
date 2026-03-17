@@ -1,7 +1,10 @@
-package com.example.training;
+package com.example.training.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.example.training.entity.UserEntity;
+import com.example.training.repository.LoginRepository;
 
 @Service
 public class LoginServices {

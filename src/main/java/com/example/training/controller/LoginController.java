@@ -1,8 +1,11 @@
-package com.example.training;
+package com.example.training.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
+
+import com.example.training.entity.UserEntity;
+import com.example.training.service.LoginServices;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -26,7 +29,9 @@ public class LoginController {
 		boolean flag = loginServices.validateUser(user, password);
 		if (flag)
 		{
-			page="home.jsp";
+			page = "redirect:/allemp";
+//			page="home.jsp";
+			
 		}
 		else
 			page = "login.jsp";
@@ -56,7 +61,7 @@ public class LoginController {
 
 		loginServices.registerUser(userEntity);
 
-		return "home.jsp";
+		return "redirect:/allemp";
 	}
 
 	@GetMapping("/forgotPassword")
