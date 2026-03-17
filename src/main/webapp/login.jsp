@@ -2,28 +2,39 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Login</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
 </head>
+
 <body>
-	<form action="login" method ="post">
-		<table>
-			<tr>
-				<td>User : </td>
-				<td><input type = "text" name="user"></input></td>
-			</tr>
-			<tr>
-				<td>Password</td>
-				<td><input type = "password" name="password"></input></td>
-			</tr>
-			<tr>
-				<td><input type = "submit" value = "Login"></input></td>
-				<td><input type = "reset" value = "Reset"></input></td>
-		</table>
-	</form>
-	
-	
-	<a href="sign-up">Sign Up</a>
-	
-	<a href="forgotpwd">Forgot Password </a>
+
+<div class="login-container">
+
+<h2>Login</h2>
+
+<form action="login" method="post">
+
+<label>User</label>
+<input type="text" name="user" placeholder="Enter username">
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter password">
+
+<div class="button-group">
+<button type="submit" class="login-btn">Login</button>
+<button type="reset" class="reset-btn">Reset</button>
+</div>
+
+</form>
+
+<div class="links">
+<a href="register">Sign Up</a> |
+<a href="forgotPassword">Forgot Password</a>
+</div>
+
+</div>
+
 </body>
 </html>

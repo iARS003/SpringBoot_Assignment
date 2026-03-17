@@ -1,46 +1,77 @@
 package com.example.training;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
 public class LoginController {
-	
+
+	@Autowired
+	LoginServices loginServices;
+
 	@GetMapping("/")
 	public String loginPage() {
 		return "login.jsp";
 	}
-	
+
 	@PostMapping("/login")
 	public String validate(String user, String password) {
-		System.out.println(user);
-		System.out.println(password);
-		if(user.isEmpty()||password.isEmpty())
-			return "login.jsp";
-		return "home.jsp";
+		String page = null;
+		System.out.println("User : " + user);
+		System.out.println("Password : " + password);
+
+		boolean flag = loginServices.validateUser(user, password);
+		if (flag)
+		{
+			page="home.jsp";
+		}
+		else
+			page = "login.jsp";
+
+		return page;
 	}
-	
-	
-	@GetMapping("/sign-up")
-	public String signUp() {
-		
+
+	@GetMapping("/register")
+	public String registerPage(){
 		return "register.jsp";
 	}
-	
-	@GetMapping("/forgotpwd")
-	public String forgotPassword() {
-		
-		return "forgot.jsp";
-	}
-	
-	
-	@PostMapping("/register")
-	public String register(HttpServletRequest request){
-		String empId = request.getParameter("empId");
-		System.out.println("Emp Id : "+empId);
+
+	@PostMapping("/sign-up")
+	public String signup(HttpServletRequest request) {
+
+		String name = request.getParameter("name");
+		String email = request.getParameter("email");
+		String user = request.getParameter("user");
+		String password = request.getParameter("password");
+
+		UserEntity userEntity = new UserEntity();
+
+		userEntity.setName(name);
+		userEntity.setEmail(email);
+		userEntity.setUser(user);
+		userEntity.setPassword(password);
+
+		loginServices.registerUser(userEntity);
+
 		return "home.jsp";
+	}
+
+	@GetMapping("/forgotPassword")
+	public String forgotPasswordPage() {
+		return "forgotPassword.jsp";
+	}
+
+	@PostMapping("/resetpassword")
+	public String resetPassword(String email,String newpassword,String confirmpassword) {
+
+		if(newpassword.equals(confirmpassword)){
+			System.out.println("Password reset successful for " + email);
+			return "login.jsp";
+		}
+
+		return "forgotPassword.jsp";
 	}
 }
